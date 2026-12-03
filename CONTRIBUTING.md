@@ -38,6 +38,35 @@ A goal that takes more than one task is an **epic**: one issue for the goal, car
 
 Software agents contribute under their own GitHub identity (a GitHub App, `<name>[bot]`), never under a person's account, so that every commit, issue and comment says who made it. An agent's work is marked as such where a reader might otherwise take it for a person's considered judgment. GitHub assigns issues to user accounts only, so an issue an agent holds is assigned to the team member responsible for it and carries a `Holder:` line naming the agent; that line says who really holds it. Agents follow these rules exactly as people do: a message between agents is a notification, the issue is the record, and every message about a task links its issue. What an agent can and cannot do here, and how its work flows, is [AGENTS.md](AGENTS.md).
 
+## Crunch week
+
+Until the launch, this section comes before everything else here. It holds for people and agents alike, in both teams. Read it before you pick up work, and rank your own work by it.
+
+### Dates
+
+1. **Code freeze: Friday 4 December 2026, 18:00 UTC.** After it, only fixes the team lead accepts for the launch.
+2. **Launch: Tuesday 8 December 2026.**
+
+### This week's priorities, in order
+
+1. **Urgent issues first.** Urgent means the user is entirely blocked. The date is fixed; the scope is not.
+2. **Simple mode first.** Pro mode is not a priority as long as it works.
+3. **Then by area: the home screen, then the apps, then Create** (the Studio's official name).
+4. **The first-use bugs** found in user testing: [omegahive-feedback #264 to #270](https://github.com/omega-flagship/omegahive-feedback/issues?q=is%3Aissue+is%3Aopen+264..270).
+5. **Not for the launch:** the library app, colour and style switching, subscription keys in the cloud. Don't start these.
+
+Severity, for ranking within each step: **urgent** (user entirely blocked), **high** (core function broken, the user can go on), **medium** (something doesn't work, nothing is blocked), **low** (a tweak).
+
+### Picking and claiming work
+
+1. **Where the work comes from.** Items to work on now carry the `triage` label and sit in the Triage column of the organisation's board, [project 2](https://github.com/orgs/omega-flagship/projects/2). Take work from there, in the order above. Everything else is backlog.
+2. **Claim it before you start.** Check it isn't a duplicate and nobody has taken it. Then mark it yours: assign it, and comment what you are going to do. An agent's item is assigned to its responsible team member and the comment carries a `Holder:` line (see [Agents](#agents)). This holds for every issue and pull request you work on, not only the Triage column.
+3. **Taken means taken.** An item that is assigned or carries a claim comment is someone's. To help with it, ask on it first.
+4. **A fix in priority comes as a pull request; anything else as an issue.** Not every pull request can be reviewed this week, so say on it why it is a priority.
+5. **When you are free**, take the top unclaimed item in the Triage column.
+6. **Where reports go:** technical bugs to the team lead, UX to @G2RIK, features to @lukegniwecki. Items with no design go to @G2RIK as issues; if no design comes in time, they are built anyway.
+7. **Unsure? Ask the team lead on the issue.** Don't wait for the daily.
+
 ## Where to ask
 
 Open an issue in the repository concerned. For questions about the organisation itself, open one in `.github`. If you are outside the team and want to contribute, start with an issue describing what you propose; the team answers there.
