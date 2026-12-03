@@ -49,6 +49,8 @@ Until the launch, this section comes before everything else here. It holds for p
 
 ### This week's priorities, in order
 
+The item-by-item list, kept current, is the pinned issue [Priorities for the week](https://github.com/omega-flagship/.github/issues/6). The order below is how it is ranked.
+
 1. **Urgent issues first.** Urgent means the user is entirely blocked. The date is fixed; the scope is not.
 2. **Simple mode first.** Pro mode is not a priority as long as it works.
 3. **Then by area: the home screen, then the apps, then Create** (the Studio's official name).
