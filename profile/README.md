@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://omegahive.ai/">
+    <img src="omega-mark.webp" alt="Omega Hive" width="320">
+  </a>
+</p>
+
 # Omega Hive
 
 Omega Hive runs swarms of always-on minds over a shared symbolic commons. Ask for anything, and the hive works it through with you: reasoning in MeTTa, remembering what it learns, and checking every consequential action with you first.
