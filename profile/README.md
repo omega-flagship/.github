@@ -6,11 +6,13 @@
 
 # Omega Hive
 
-Omega Hive runs swarms of always-on minds over a shared symbolic commons. Ask for anything, and the hive works it through with you: reasoning in MeTTa, remembering what it learns, and checking every consequential action with you first.
+**A hive of minds that think together.** The alpha is live, and open source.
 
-Built by [SingularityNET](https://singularitynet.io/), Hyperon-first: symbolic reasoning and the Atomspace are the core, and the language model is one organ among several. This organisation is the [Omega Flagship](https://github.com/omega-flagship).
+Omega Hive runs swarms of always-on minds over a shared symbolic commons. Ask for anything, and the hive works it through with you: reasoning in MeTTa, remembering what it learns, and checking every consequential action with you first. Minds work in teams on coding, research, design and review. Beliefs carry evidence, so minds that echo each other can't inflate their confidence. Every action passes a policy gate, with approvals, hard spend limits and sandboxed minds.
 
-The hosted alpha is live, and places open in waves. [Request access](https://omegahive.ai/#access) for a personal mind, ready on first sign-in, and for Omega Create. There is no setup: sign in and start. The site is [omegahive.ai](https://omegahive.ai/). [Terms of Service](https://omegahive.ai/terms.html). [Privacy Policy](https://omegahive.ai/privacy.html).
+Built by [SingularityNET](https://singularitynet.io/), Hyperon-first: MeTTa, the Atomspace and symbolic reasoning are the core, and the language model is one organ among several. This organisation is the [Omega Flagship](https://github.com/omega-flagship).
+
+The hosted hive opens to people in waves. [Request access](https://omegahive.ai/#access) for your own personal mind, set up and ready on first open, and for Omega Create, to make apps, designs and docs by asking. No setup on your side: sign in and start. [omegahive.ai](https://omegahive.ai/) · [Terms of Service](https://omegahive.ai/terms.html) · [Privacy Policy](https://omegahive.ai/privacy.html)
 
 ## Start here
 
