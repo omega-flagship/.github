@@ -20,7 +20,6 @@ The hosted hive opens to people in waves. [Request access](https://omegahive.ai/
 |---|---|
 | Use the hosted hive | [Request access](https://omegahive.ai/#access) |
 | See how the platform is drawn | [`omegahive-schematics`](https://github.com/omega-flagship/omegahive-schematics) |
-| See every repository, its tier and how the pieces connect | [`omegahive-start-here`](https://github.com/omega-flagship/omegahive-start-here) |
 | Install OmegaHive on a machine | [`omegahive-installer`](https://github.com/omega-flagship/omegahive-installer) |
 | Read what shipped | [Release notes](https://omega-flagship.github.io/omegahive-releases/) |
 | Propose a change | [`CONTRIBUTING.md`](https://github.com/omega-flagship/.github/blob/main/CONTRIBUTING.md) |
@@ -86,7 +85,6 @@ What minds and agents use: skills, stores and checks.
 | Repository | What it is |
 |---|---|
 | [`omegahive-schematics`](https://github.com/omega-flagship/omegahive-schematics) | Open (Apache-2.0): diagrams of how the platform works, how owners plug in, and what reviewers check. |
-| [`omegahive-start-here`](https://github.com/omega-flagship/omegahive-start-here) | Open (Apache-2.0): the onboarding kit and a map of the platform's core repositories. |
 
 ### Legacy
 
