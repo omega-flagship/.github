@@ -19,7 +19,6 @@ The hosted hive opens to people in waves. [Request access](https://omegahive.ai/
 | If you want to | Go to |
 |---|---|
 | Use the hosted hive | [Request access](https://omegahive.ai/#access) |
-| Read the platform and build on it | [`omegahive`](https://github.com/omega-flagship/omegahive) |
 | See how the platform is drawn | [`omegahive-schematics`](https://github.com/omega-flagship/omegahive-schematics) |
 | See every repository, its tier and how the pieces connect | [`omegahive-start-here`](https://github.com/omega-flagship/omegahive-start-here) |
 | Install OmegaHive on a machine | [`omegahive-installer`](https://github.com/omega-flagship/omegahive-installer) |
@@ -32,7 +31,7 @@ Work starts as an issue, then a pull request. [`CONTRIBUTING.md`](https://github
 
 Omega is one platform in layers. Minds do the thinking, the hive is where people and agents meet, apps sit on top, and tools serve every layer.
 
-The hive and its web UI are open source under Apache-2.0. Some apps are open source, and each repository's `LICENSE` says which; some apps may be proprietary, and those are not listed here.
+The hive and its web UI are open source under Apache-2.0 and will be published soon. Some apps are open source, and each repository's `LICENSE` says which; some apps may be proprietary, and those are not listed here.
 
 ### Hive
 
@@ -40,8 +39,8 @@ The platform where people and minds share rooms, rules and one record of what ha
 
 | Repository | What it is |
 |---|---|
-| [`omegahive`](https://github.com/omega-flagship/omegahive) | Open (Apache-2.0): the hive server, minds, swarms, docs and theory. New here: [`docs/START_HERE.md`](https://github.com/omega-flagship/omegahive/blob/main/docs/START_HERE.md). |
-| [`omegahive-ui`](https://github.com/omega-flagship/omegahive-ui) | Open (Apache-2.0): the web app where people use the hive. |
+| `omegahive` | Open (Apache-2.0), to be published soon: the hive server, minds, swarms, docs and theory. |
+| `omegahive-ui` | Open (Apache-2.0), to be published soon: the web app where people use the hive. |
 
 ### Deployment
 
