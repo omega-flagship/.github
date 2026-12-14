@@ -32,7 +32,7 @@ Work starts as an issue, then a pull request. [`CONTRIBUTING.md`](https://github
 
 Omega is one platform in layers. Minds do the thinking, the hive is where people and agents meet, apps sit on top, and tools serve every layer.
 
-The hive and its web UI are open source under Apache-2.0. Many apps are open source too; some apps may be proprietary, and those are not listed here.
+The hive and its web UI are open source under Apache-2.0. Some apps are open source, and each repository's `LICENSE` says which; some apps may be proprietary, and those are not listed here.
 
 ### Hive
 
@@ -41,6 +41,14 @@ The platform where people and minds share rooms, rules and one record of what ha
 | Repository | What it is |
 |---|---|
 | [`omegahive`](https://github.com/omega-flagship/omegahive) | Open (Apache-2.0): the hive server, minds, swarms, docs and theory. New here: [`docs/START_HERE.md`](https://github.com/omega-flagship/omegahive/blob/main/docs/START_HERE.md). |
+| [`omegahive-ui`](https://github.com/omega-flagship/omegahive-ui) | Open (Apache-2.0): the web app where people use the hive. |
+
+### Deployment
+
+Running a hive of your own, and what each release brings.
+
+| Repository | What it is |
+|---|---|
 | [`omegahive-installer`](https://github.com/omega-flagship/omegahive-installer) | Mac, Windows and Linux installers for standalone Omega Hive. |
 | [`omegahive-releases`](https://github.com/omega-flagship/omegahive-releases) | Release notes for Omega Hive alpha releases. [Published pages](https://omega-flagship.github.io/omegahive-releases/). |
 
@@ -55,7 +63,7 @@ Each mind has its own key and sandbox. Omega core reasons in MeTTa over the Atom
 
 ### Apps
 
-A functionality people define, built by anyone, running on a hive.
+A functionality people define, built by anyone, running on a hive or a single agent.
 
 | Repository | What it is |
 |---|---|
@@ -79,7 +87,7 @@ What minds and agents use: skills, stores and checks.
 | Repository | What it is |
 |---|---|
 | [`omegahive-schematics`](https://github.com/omega-flagship/omegahive-schematics) | Open (Apache-2.0): diagrams of how the platform works, how owners plug in, and what reviewers check. |
-| [`omegahive-start-here`](https://github.com/omega-flagship/omegahive-start-here) | Open (Apache-2.0): the map of every repository, its tier, and how the pieces connect, plus the onboarding kit. |
+| [`omegahive-start-here`](https://github.com/omega-flagship/omegahive-start-here) | Open (Apache-2.0): the onboarding kit and a map of the platform's core repositories. |
 
 ### Legacy
 
@@ -87,4 +95,4 @@ What minds and agents use: skills, stores and checks.
 |---|---|
 | [`omegahive-candidates`](https://github.com/omega-flagship/omegahive-candidates) | Open (Apache-2.0). Reference: early modules (flow, match, alignment, reason, learn, atom, graft, chill, connect). |
 
-The licences above are as each repository states them; its `LICENSE` file is the source of truth. [`omegahive-start-here`](https://github.com/omega-flagship/omegahive-start-here) maps every public repository and how the pieces connect.
+The licences above are as each repository states them; its `LICENSE` file is the source of truth.
