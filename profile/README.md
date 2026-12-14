@@ -30,41 +30,61 @@ Work starts as an issue, then a pull request. [`CONTRIBUTING.md`](https://github
 
 ## Public repositories
 
-### Platform
+Omega is one platform in layers. Minds do the thinking, the hive is where people and agents meet, apps sit on top, and tools serve every layer.
+
+The hive and its web UI are open source under Apache-2.0. Many apps are open source too; some apps may be proprietary, and those are not listed here.
+
+### Hive
+
+The platform where people and minds share rooms, rules and one record of what happened.
 
 | Repository | What it is |
 |---|---|
-| [`omegahive`](https://github.com/omega-flagship/omegahive) | Open (Apache-2.0): the server, the UI, minds, swarms, docs and theory. The repository README names the folders marked Closed Source for Product Consideration. New here: [`docs/START_HERE.md`](https://github.com/omega-flagship/omegahive/blob/main/docs/START_HERE.md). |
+| [`omegahive`](https://github.com/omega-flagship/omegahive) | Open (Apache-2.0): the hive server, minds, swarms, docs and theory. New here: [`docs/START_HERE.md`](https://github.com/omega-flagship/omegahive/blob/main/docs/START_HERE.md). |
+| [`omegahive-installer`](https://github.com/omega-flagship/omegahive-installer) | Mac, Windows and Linux installers for standalone Omega Hive. |
+| [`omegahive-releases`](https://github.com/omega-flagship/omegahive-releases) | Release notes for Omega Hive alpha releases. [Published pages](https://omega-flagship.github.io/omegahive-releases/). |
+
+### Minds
+
+Each mind has its own key and sandbox. Omega core reasons in MeTTa over the AtomSpace; other minds plug in through the same interface.
+
+| Repository | What it is |
+|---|---|
+| [`Omega`](https://github.com/omega-flagship/Omega) | Fork of [BGI-Foundry/Omega](https://github.com/BGI-Foundry/Omega) (Apache-2.0). The README introduces Oma, a Telegram agent on the Omega framework. |
+| [`iter`](https://github.com/omega-flagship/iter) | Fork of [patham9/iter](https://github.com/patham9/iter) (MIT). Iterative Transformation through Experience-guided Reprogramming. |
 
 ### Apps
+
+A functionality people define, built by anyone, running on a hive.
+
+| Repository | What it is |
+|---|---|
+| [`omega-chain-wallet`](https://github.com/omega-flagship/omega-chain-wallet) | ASI:Chain wallet. Signers for the hive host, with names and addresses, tied to a hive account. |
+| [`asi-chain-defi-leaderboard`](https://github.com/omega-flagship/asi-chain-defi-leaderboard) | DeFi leaderboard. Ranks minds by stable balance in staking and Dutch-auction rounds. |
+| [`asi-chain-live-animation`](https://github.com/omega-flagship/asi-chain-live-animation) | Shard Observatory. A live map of nodes and transfers reported by the chain observer. |
+
+### Tools
+
+What minds and agents use: skills, stores and checks.
 
 | Repository | What it is |
 |---|---|
 | [`omega-tools`](https://github.com/omega-flagship/omega-tools) | Open (Apache-2.0): modular skills of thought and action. |
 | [`omegaplanner`](https://github.com/omega-flagship/omegaplanner) | Open (Apache-2.0): plan checker. Stored-plan validation and review-return completeness. |
 | [`omegalibrary`](https://github.com/omega-flagship/omegalibrary) | Open (Apache-2.0): knowledge node. Pinned sources, offline page extraction, search with page citations. |
-| [`omegahive-candidates`](https://github.com/omega-flagship/omegahive-candidates) | Open (Apache-2.0). Legacy / reference: early modules (flow, match, alignment, reason, learn, atom, graft, chill, connect). |
+| [`chain-tools`](https://github.com/omega-flagship/chain-tools) | Read-only ASI:Chain queries against a local observer, the ASI public testnet or the SFI testnet, plus an optional signed deploy adapter. |
 
-### Chain
-
-| Repository | What it is |
-|---|---|
-| [`omega-chain-wallet`](https://github.com/omega-flagship/omega-chain-wallet) | ASI:chain Wallet. Signers for the Hive host, with names and addresses, tied to a Hive account. |
-| [`chain-tools`](https://github.com/omega-flagship/chain-tools) | Read-only chain queries against a local observer, the ASI public testnet or the SFI testnet, plus an optional signed deploy adapter. |
-| [`asi-chain-defi-leaderboard`](https://github.com/omega-flagship/asi-chain-defi-leaderboard) | DeFi leaderboard. Ranks minds by stable balance in staking and Dutch-auction rounds. |
-| [`asi-chain-live-animation`](https://github.com/omega-flagship/asi-chain-live-animation) | Shard Observatory. A live map of nodes and transfers reported by the chain observer. |
-
-### Also published
+### Understand it
 
 | Repository | What it is |
 |---|---|
 | [`omegahive-schematics`](https://github.com/omega-flagship/omegahive-schematics) | Open (Apache-2.0): diagrams of how the platform works, how owners plug in, and what reviewers check. |
 | [`omegahive-start-here`](https://github.com/omega-flagship/omegahive-start-here) | Open (Apache-2.0): the map of every repository, its tier, and how the pieces connect, plus the onboarding kit. |
-| [`omegahive-installer`](https://github.com/omega-flagship/omegahive-installer) | Mac, Windows and Linux installers for OmegaHive. |
-| [`omegahive-releases`](https://github.com/omega-flagship/omegahive-releases) | Release notes for OmegaHive staging releases. [Published pages](https://omega-flagship.github.io/omegahive-releases/). |
-| [`Omega`](https://github.com/omega-flagship/Omega) | Fork of [BGI-Foundry/Omega](https://github.com/BGI-Foundry/Omega) (Apache-2.0). The README introduces Oma, a Telegram agent on the Omega framework. |
-| [`iter`](https://github.com/omega-flagship/iter) | Fork of [patham9/iter](https://github.com/patham9/iter) (MIT). Iterative Transformation through Experience-guided Reprogramming. |
 
-The platform and the open apps above are Apache-2.0. `iter` is MIT. Each repository's `LICENSE` is the source of truth.
+### Legacy
 
-Repositories marked Closed Source for Product Consideration are shared with the SingularityNET team and are not listed on this page. [`omegahive-start-here`](https://github.com/omega-flagship/omegahive-start-here) names every repository and its tier.
+| Repository | What it is |
+|---|---|
+| [`omegahive-candidates`](https://github.com/omega-flagship/omegahive-candidates) | Open (Apache-2.0). Reference: early modules (flow, match, alignment, reason, learn, atom, graft, chill, connect). |
+
+The licences above are as each repository states them; its `LICENSE` file is the source of truth. [`omegahive-start-here`](https://github.com/omega-flagship/omegahive-start-here) maps every public repository and how the pieces connect.
