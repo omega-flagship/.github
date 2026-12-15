@@ -153,7 +153,7 @@ The program each native mind runs: a MeTTa agent loop with skills, memory and mo
 <a id="llm-organ"></a>
 ## LLM organ
 
-The language model is one organ, not the control plane. In the hive every model call goes through the gateway.
+The language model is one organ, not the control plane. The hive's configured model and embedding calls go through the gateway. The gateway is not an egress boundary: a module skill can open its own network connection, which the gateway never sees and only the OS sandbox (opt-in today) stops (card [llm-gateway-and-providers](https://github.com/omega-flagship/omegahive-schematics/blob/main/components/llm-gateway-and-providers.md)).
 
 > metta-motto is the LLM organ. Do not confuse it with **MetaMo** (MeTTaMo), the motivation system listed under [Motivation and emotion](#motivation-and-emotion).
 
