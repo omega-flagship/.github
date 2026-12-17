@@ -10,7 +10,7 @@ This page is the one place that records where each upstream piece comes from, ho
 - **V2 map** gives the verdict from the OmegaV2 prior-art map of 2026-07-21: **USE**, **ADAPT** or **REFERENCE**. Those verdicts were made for the V2 body (`omegav2`), not for the current hive.
 - **Licence:** a plain licence was read from a `LICENSE`, `NOTICE`, lock file or installed package metadata. *(notes)* means it was recorded from public repository metadata in the team's research notes; check the upstream `LICENSE` before relying on it. *To be confirmed* means we found no record.
 - **Links** were checked against files in these repositories, the pinned setup scripts and the team's notes. Anything we could not check says *(link to be confirmed)*.
-- **As of:** the `omegahive/...` paths, line numbers and pins were last checked against `omegahive` main at `85e9bd3` (17 Dec 2026). The WhatsApp bridge rows under [Channels](#channels) are not yet updated.
+- **As of:** the `omegahive/...` paths, line numbers and pins were last checked against `omegahive` main at `85e9bd3` (17 Dec 2026). The WhatsApp bridge rows (Baileys, pino and qrcode, sharp) are removed from [Channels](#channels): the bridge is gone from `omegahive`. The libsignal row (via `omegav2`) and the PyMuPDF row wait for the owner's decision.
 - **Authors** are public credit only: the organisation, or the author named in the upstream notice or paper.
 - Component cards live in [`omegahive-schematics/components/`](https://github.com/omega-flagship/omegahive-schematics/blob/main/components/README.md).
 
@@ -221,10 +221,7 @@ Hive minds use only the hive channel. The inherited adapters below are not wired
 
 | Upstream | URL | Authors or organisation | How we use it | Licence | Where used here | Key papers |
 |---|---|---|---|---|---|---|
-| Baileys (`@whiskeysockets/baileys`) | (link to be confirmed) | WhiskeySockets | Pinned dependency, 7.0.0-rc11 (lock file), in the closed-tier WhatsApp bridge. An unofficial WhatsApp Web client | MIT | `omegahive/channels/whatsapp_bridge/GPL-NOTICE.md`; card [channels](https://github.com/omega-flagship/omegahive-schematics/blob/main/components/channels.md) | |
-| libsignal | (link to be confirmed) | To be confirmed | Pinned dependency, 6.0.0, reached through Baileys; not committed | GPL-3.0 | as above; `omegav2/runtime/whatsapp/GPL-NOTICE.md` | |
-| pino, qrcode, qrcode-terminal | (links to be confirmed) | their projects | Pinned dependencies of the bridge | MIT, MIT, not stated | `omegahive/channels/whatsapp_bridge/package.json` | |
-| sharp prebuilt libvips binaries | (link to be confirmed) | To be confirmed | Optional, through Baileys' image support | LGPL-3.0-or-later | `omegahive/channels/whatsapp_bridge/GPL-NOTICE.md` | |
+| libsignal | (link to be confirmed) | To be confirmed | Pinned dependency, 6.0.0, reached through Baileys; not committed | GPL-3.0 | `omegav2/runtime/whatsapp/GPL-NOTICE.md` | |
 | Telegram Bot API, Slack Web API, Mattermost, IRC | <https://api.telegram.org>, <https://slack.com/api/> | the services | Loaded at run time: Telegram, Slack and IRC use the standard library only; Mattermost uses requests and websocket-client | n/a (services) | `omegahive/channels/telegram.py`, `omegahive/channels/slack.py`, `omegahive/channels/mattermost.py`, `omegahive/channels/irc.py` | |
 | requests, websocket-client | (links to be confirmed for websocket-client) | their projects | Dependencies, not pinned | requests: Apache-2.0; websocket-client: to be confirmed | `omegahive/requirements.txt` | |
 
