@@ -36,21 +36,44 @@ A goal that takes more than one task is an **epic**: one issue for the goal, car
 
 ## Merging a pull request
 
-These rules hold in every repository here, for people and agents alike. They follow the ADES principles in [omega-specs#16](https://github.com/omega-flagship/omega-specs/pull/16) (on the ADES blueprint, [omega-specs#13](https://github.com/omega-flagship/omega-specs/pull/13)): merges are blocked by checks, agents approve within their role, and a human account makes the final merge. A repository's own CONTRIBUTING or skills may add to them, never relax them.
+These rules hold in every repository here, for people and agents alike. They write down how pull requests were actually merged here (the merged pull requests of 16 to 30 December 2026), the team's code review process (`.github-private#52`), and the ADES drafts: the principles in [omega-specs#16](https://github.com/omega-flagship/omega-specs/pull/16) and the blueprint in [omega-specs#13](https://github.com/omega-flagship/omega-specs/pull/13). Agents approve within their role, checks decide wherever a check can, and a human account makes the final merge. A repository's own CONTRIBUTING or skills may add to them, never relax them. Each rule says where it comes from: *practice* (what the merged pull requests show), *review process* (`.github-private#52`), *ADES* (section or principle), or *proposed* (new here, open for review).
 
 **Who merges.** Any human with merge rights merges a pull request once everything below holds. The merge is made from a human account (ADES principle 6); its owner may automate that click, and answers for it. The author may merge it themselves, or name on the pull request the person they ask to merge it; either way, the merge waits until everything below holds.
 
-**Before the merge, all of these hold at the pull request's current head:**
-1. **Two independent approvals from roles:** QA and the architect, neither of them the author (ADES principle 8). The QA review reads the whole diff, not only the last change. Any push dismisses the approvals: they are given again at the new head.
-2. **Green CI** (ADES principle 10: checks over approvals). In `omegahive`, also the full run (`ci.yml`, run by hand on the branch) for any change that is not small, and always for a change to `hive/core/app.py` routes or `mcp.py`. A small change merges on the pull request checks, and the full run on `main` after the merge is its check. In `omegahive-ui` the pull request checks are the full run.
-3. **Nothing merges on red.** A red job is the author's until they show it is not; a rerun is for a proven infrastructure failure only. A required check is bypassed only by an exception its owner records on the issue (QA for quality, the architect for architecture), naming the reason and the scope.
-4. **Every review point is answered,** fixed (with the commit) or not changed (with the reason). Open threads are resolved.
-5. **It merges cleanly on current `main`,** and, when it is one of several being merged together, in the order of the list. A stacked pull request is retargeted to `main` after the one below it merges, and its CI runs again.
-6. **An architecture change is its own pull request,** says so at the top, and a human approves it before it merges (ADES principle 4).
+### Approvals by kind of change
 
-**What does not hold a merge.** A pull request merges unless it makes things worse or locks in a design that has not been agreed. Other points (polish, nice-to-haves, findings outside the issue's scope) become follow-up issues, linked from the pull request.
+All approvals count only at the pull request's current head: a push dismisses them, and they are given again (practice; the `main: PR only` ruleset). An approval is a formal GitHub review; a comment is not one (review process). Nobody approves their own pull request, and an approval from the author's own agent does not count toward the roles below (review process: "no agent may approve its own work"; ADES P3 section 5).
 
-**The merger owns the result.** Whoever merges a pull request watches the CI on `main` and the deploy that carries it. If the build or the deployment fails, the merger reverts it or fixes it. With merge rights comes responsibility for quality; the checks above keep it tight, but they do not remove that responsibility. Deploys to alpha go by a pin pull request in `omegahive-deploy`.
+| Kind of change | Approvals needed | Checks | Source |
+|---|---|---|---|
+| Docs only (no code, not a Specification) | QA **or** architect | none beyond the pull request checks | practice (4 merged: mixed); ADES section 9, Low risk |
+| Small UI repair (up to about 120 lines and 5 files, no new feature) | QA **and** architect | pull request CI green | practice (21 of 23) |
+| Normal code (feature, fix) | QA **and** architect | pull request CI green; in `omegahive` also the full run unless the change is small | practice (79 of 87; full run on 71 of 84 `omegahive` merges, the rest small) |
+| Core plumbing: sign-in, sessions, permissions, `hive/core/app.py` routes, `mcp.py`, database schema | QA **and** architect; a human approves the approach on the issue before the work starts when the risk is High | pull request CI and the full run, always | practice (28 of 33 with QA and architect); ADES section 9, High risk |
+| Architecture: an ADR, a new dependency, a new folder layout, a protected boundary | architect **and** a human who is not the proposer; QA when it states testable behaviour | the checks of the repository it lands in | practice (5 of 10 ADRs had a human approval); ADES principle 4, P4 section 5 |
+| Specification (`omega-specs`) | the discipline that owns it, **and** a human who is not the proposer | none (the repository has no CI) | ADES section 11.5; practice was mixed (one merged on a human approval only) |
+| Deploy pin (`omegahive-deploy` `pins.json`) | QA **and** architect | deploy pull request checks green; wait for `build-and-tag` before the next pin merges | practice (7 of 9); deploy README |
+| Workflow files (`.github/workflows`) | QA **and** architect | the changed workflow has run green on the branch | practice (10 of 10) |
+| Release notes (`omegahive-releases`) | QA (facts checked against the merged pull requests) | none (the repository has no CI) | practice (5 of 8 QA only; one merged with no approval) |
+
+**Third-party approval.** Where the author's team runs its own QA and architect agents, at least one of the two approvals comes from outside that team: the other team's QA or architect, or a human reviewer. Practice: pull requests from one team carry the other team's QA and architect approvals, and several also carried a human's; two merged with only the author team's own agent approving (`omegahive-ui#612`, `#654`), which this rule closes. (practice; proposed as a fixed rule)
+
+**Copilot review for long and old pull requests.** A pull request of more than about 1000 changed lines or 30 files, or one open for more than a week or far behind `main`, gets a Copilot review at its current head before the merge. Its critical findings hold the merge until fixed or answered; the rest become follow-up issues. Copilot comments; it does not approve. (practice; review process: the official AI reviewer; thresholds proposed)
+
+### Quality rules: all of these hold at the current head
+
+1. **Green CI, and nothing merges on red** (ADES principle 10). A red job is the author's until they show it is not; a rerun is for a proven infrastructure failure only. A check still running is not green: three `omegahive` pull requests merged while a newer run on their head was still going (`#378`, `#553`, `#593`), which this rule closes. (practice; ADES P5 section 11: Blocked and Not Run are never Pass)
+2. **The QA review reads the whole diff,** not only the last change, and says what it ran. (practice since 27 December)
+3. **Every review point is answered,** fixed (with the commit) or not changed (with the reason). The author does not close a disputed point alone: a human with merge rights decides it on the pull request. Open threads are resolved. (practice; review process)
+4. **It merges cleanly on current `main`,** and, when several merge together, in the order of the list. A stacked pull request is retargeted to `main` after the one below it merges, and its CI runs again. (practice)
+5. **An architecture change is its own pull request** and says so at the top. (practice; ADES principle 4)
+6. **Exceptions are recorded by the owner of the control they unblock:** quality by QA, architecture by the architect, security by the security owner, each with the reason, the scope, the approving human and an expiry. An exception unblocks only the control it names; nobody holds a standing bypass. (ADES section 12)
+
+**What does not hold a merge.** A pull request merges unless it makes things worse or locks in a design that has not been agreed. Other points (polish, nice-to-haves, findings outside the issue's scope) become follow-up issues, linked from the pull request. (practice)
+
+**The merger owns the result.** Whoever merges a pull request watches the CI on `main` and the deploy that carries it. If the build or the deployment fails, the merger reverts it or fixes it. With merge rights comes responsibility for quality; the checks above keep it tight, but they do not remove that responsibility. Deploys to alpha go by a pin pull request in `omegahive-deploy`. (practice)
+
+**Where ADES goes further, not yet in place.** Today the `main: PR only` ruleset asks for one approval and does not require status checks or resolved threads, so the merger checks the rules above. ADES wants required checks enforced by merge protection (P6), the QA, architecture and security agents reporting as status checks (section 12), and final quality approval from a human quality authority (P5 section 11.2). Until then, the human who merges stands for those checks.
 
 ## Agents
 
