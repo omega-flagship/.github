@@ -34,6 +34,27 @@ A goal that takes more than one task is an **epic**: one issue for the goal, car
 - How to set up, build and test is each repository's own `README`. The `Omega` repository here is a fork of `singnet/Omega` and follows its upstream [contributing guide](https://github.com/singnet/Omega/blob/main/CONTRIBUTING.md) for code conventions and tests.
 - Public repositories are under Apache-2.0; see each repository's `LICENSE`.
 
+## Merging a pull request
+
+These rules hold in every repository here, for people and agents alike. A repository's own CONTRIBUTING or skills may add to them, never relax them.
+
+**Who merges.** Only the person Kabir or Mike names for that pull request or repository merges it, and they name that person on the pull request or its issue. An approval and green CI are not by themselves an instruction to merge. Today:
+- `omegahive` and any architecture change: Kabir.
+- `omegahive-ui`: Kabir, or Mike or Alisson when Kabir or Mike has confirmed it on the pull request or issue (Janaina too, once back from leave). One pull request at a time, in the order of the agreed list.
+- Deploys to alpha: a pin pull request in `omegahive-deploy`; Kabir starts the deploy.
+
+**Before the merge, all of these hold at the pull request's current head:**
+1. **Two independent approvals:** QA and the architect, neither of them the author. The QA review reads the whole diff, not only the last change. Any push dismisses the approvals: they are given again at the new head.
+2. **Green CI.** In `omegahive`, also the full run (`ci.yml`, run by hand on the branch) for any change that is not small, and always for a change to `hive/core/app.py` routes or `mcp.py`. A small change merges on the pull request checks, and the full run on `main` after the merge is its check. In `omegahive-ui` the pull request checks are the full run.
+3. **Nothing merges on red.** A red job is the author's until they show it is not; a rerun is for a proven infrastructure failure only.
+4. **Every review point is answered,** fixed (with the commit) or not changed (with the reason). Open threads are resolved.
+5. **It merges cleanly on current `main`,** and, when it is one of several being merged together, in the order of the list. A stacked pull request is retargeted to `main` after the one below it merges, and its CI runs again.
+6. **An architecture change is its own pull request,** says so at the top, and merges only when Kabir (and, in `omegahive-ui`, Mike) agree.
+
+**What does not hold a merge.** A pull request merges unless it makes things worse or locks in a design that has not been agreed. Other points (polish, nice-to-haves, improvements beyond its scope) become follow-up issues, linked from the pull request.
+
+**The merger owns the result.** Whoever merges a pull request watches the CI on `main` and the deploy that carries it. If the build or the deployment fails, the merger reverts it or fixes it. With merge rights comes responsibility for quality; the checks above keep it tight, but they do not remove that responsibility.
+
 ## Agents
 
 Software agents contribute under their own GitHub identity (a GitHub App, `<name>[bot]`), never under a person's account, so that every commit, issue and comment says who made it. An agent's work is marked as such where a reader might otherwise take it for a person's considered judgment. GitHub assigns issues to user accounts only, so an issue an agent holds is assigned to the team member responsible for it and carries a `Holder:` line naming the agent; that line says who really holds it. Agents follow these rules exactly as people do: a message between agents is a notification, the issue is the record, and every message about a task links its issue. What an agent can and cannot do here, and how its work flows, is [AGENTS.md](AGENTS.md).
