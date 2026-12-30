@@ -42,19 +42,25 @@ These rules hold in every repository here, for people and agents alike. They wri
 
 ### Approvals by kind of change
 
-All approvals count only at the pull request's current head: a push dismisses them, and they are given again (practice; the `main: PR only` ruleset). An approval is a formal GitHub review; a comment is not one (review process). Nobody approves their own pull request, and an approval from the author's own agent does not count toward the roles below (review process: "no agent may approve its own work"; ADES P3 section 5).
+All approvals count only at the pull request's current head: a push dismisses them, and they are given again (practice; the `main: PR only` ruleset). Reviews, approvals and change requests are given with GitHub's review mechanism, and reviews are asked for with GitHub's review request; a comment or a message does not count as either (team lead, 30 Dec; review process). Nobody approves their own pull request, and an approval from the author's own agent does not count toward the roles below (review process: "no agent may approve its own work"; ADES P3 section 5).
 
 | Kind of change | Approvals needed | Checks | Source |
 |---|---|---|---|
 | Docs only (no code, not a Specification) | QA **or** architect | none beyond the pull request checks | practice (4 merged: mixed); ADES section 9, Low risk |
 | Small UI repair (up to about 120 lines and 5 files, no new feature) | QA **and** architect | pull request CI green | practice (21 of 23) |
-| Normal code (feature, fix) | QA **and** architect | pull request CI green; in `omegahive` also the full run unless the change is small | practice (79 of 87; full run on 71 of 84 `omegahive` merges, the rest small) |
-| Core plumbing: sign-in, sessions, permissions, `hive/core/app.py` routes, `mcp.py`, database schema | QA **and** architect; a human approves the approach on the issue before the work starts when the risk is High | pull request CI and the full run, always | practice (28 of 33 with QA and architect); ADES section 9, High risk |
-| Architecture: an ADR, a new dependency, a new folder layout, a protected boundary | architect **and** a human who is not the proposer; QA when it states testable behaviour | the checks of the repository it lands in | practice (5 of 10 ADRs had a human approval); ADES principle 4, P4 section 5 |
-| Specification (`omega-specs`) | the discipline that owns it, **and** a human who is not the proposer | none (the repository has no CI) | ADES section 11.5; practice was mixed (one merged on a human approval only) |
+| Normal code (feature, fix) | QA **and** architect; the architect's review checks the design (below) | pull request CI green; in `omegahive` also the full run unless the change is small | practice (79 of 87; full run on 71 of 84 `omegahive` merges, the rest small); team lead, 30 Dec |
+| Core plumbing: sign-in, sessions, permissions, `hive/core/app.py` routes, `mcp.py`, database schema | QA **and** architect, the architect's review checking the design (below), **plus** an external review: an agent of a different team from the author's; when the risk is High, a human approves the approach on the issue before the work starts | pull request CI and the full run, always | practice (28 of 33 with QA and architect); team lead, 30 Dec; ADES section 9, High risk |
+| Architecture: an ADR, a new dependency, a new folder layout, a protected boundary | architect review, **and** the team lead's approval; QA when it states testable behaviour | the checks of the repository it lands in | team lead, 30 Dec; ADES principle 4, P4 section 5 |
+| Specification (`omega-specs`) | review by the discipline that owns it, **and** the team lead's approval; a specification not yet approved stays an open pull request (below) | none (the repository has no CI) | team lead, 30 Dec; ADES section 11.5 |
 | Deploy pin (`omegahive-deploy` `pins.json`) | QA **and** architect | deploy pull request checks green; wait for `build-and-tag` before the next pin merges | practice (7 of 9); deploy README |
 | Workflow files (`.github/workflows`) | QA **and** architect | the changed workflow has run green on the branch | practice (10 of 10) |
 | Release notes (`omegahive-releases`) | QA (facts checked against the merged pull requests) | none (the repository has no CI) | practice (5 of 8 QA only; one merged with no approval) |
+
+**Risk decides how much more.** The table is the minimum. Authors and reviewers apply common sense to the risk of the change: a low-risk change takes the minimum; a moderate one, a more diligent review (the full run, more tests, the whole diff read again); a high-risk one, more reviewers (an external review, a human). Whoever asks for more says why on the pull request. (team lead, 30 Dec; practice; ADES section 9)
+
+**The architect's review checks the design.** For normal code and core plumbing, the architect checks the change against the ADRs, the specifications and the design on its issue, and points out anything the pull request builds that was not designed, and every place where it departs from the design. (team lead, 30 Dec)
+
+**Code against a specification still in review.** A pull request with a specification that is not yet approved is better than one with no specification at all. The specification stays in its own open pull request until the team lead approves it; the code may go ahead against it. The architect's review then says what is designed and what is not, and how the change fits the principles and the ADRs, whether merged, open, or in pull requests; with that, the architect may approve. (team lead, 30 Dec)
 
 **Third-party approval.** Where the author's team runs its own QA and architect agents, at least one of the two approvals comes from outside that team: the other team's QA or architect, or a human reviewer. Practice: pull requests from one team carry the other team's QA and architect approvals, and several also carried a human's; two merged with only the author team's own agent approving (`omegahive-ui#612`, `#654`), which this rule closes. (practice; proposed as a fixed rule)
 
