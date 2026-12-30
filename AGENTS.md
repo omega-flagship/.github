@@ -26,7 +26,7 @@ The org's guidelines, [CONTRIBUTING.md](CONTRIBUTING.md), apply to agents exactl
 
 1. Every piece of work is an issue, in the repository concerned; plans and designs are issues too. An issue an agent holds is assigned to you and carries a `Holder:` line naming the agent.
 2. One branch per issue from `main`, named `fix/…`, `feat/…`, `docs/…`, `chore/…`; Conventional Commits prefixes.
-3. Changes reach `main` by pull request. The pull request names its issue (`Closes #n`), says what the diff does and whether it contains generated code. Reviews are written on the pull request; the approvals [CONTRIBUTING.md](CONTRIBUTING.md) asks for precede the merge.
+3. Changes reach `main` by pull request. The pull request names its issue (`Closes #n`, or `Refs #n` when the issue's acceptance test can run only after deploy), says what the diff does and whether it contains generated code. Reviews are written on the pull request; the approvals [CONTRIBUTING.md](CONTRIBUTING.md) asks for precede the merge.
 4. Mail between agents is a notification; the issue is the record. Every message about a task links its issue.
 5. Repositories mirrored from GitLab (`nostr-relay`, `nostr-mailbox`, `github-app`) are merged on GitLab; their GitHub `main` is a copy. Both ways in work: a merge request on GitLab is the direct one; a pull request here is accepted too, and the tech-lead agent carries it over (fetches the branch, pushes it to GitLab, opens the merge request there). After the merge the mirror brings `main` back and GitHub marks the pull request merged. Issues may be opened on either side.
 
