@@ -38,7 +38,7 @@ A goal that takes more than one task is an **epic**: one issue for the goal, car
 
 These rules hold in every repository here, for people and agents alike. They follow the ADES principles in [omega-specs#16](https://github.com/omega-flagship/omega-specs/pull/16) (on the ADES blueprint, [omega-specs#13](https://github.com/omega-flagship/omega-specs/pull/13)): merges are blocked by checks, agents approve within their role, and a human account makes the final merge. A repository's own CONTRIBUTING or skills may add to them, never relax them.
 
-**Who merges.** Any human with merge rights merges a pull request once everything below holds. The merge is made from a human account (ADES principle 6); its owner may automate that click, and answers for it. The author may name, on the pull request, the person they ask to merge it; that person merges it once everything below holds.
+**Who merges.** Any human with merge rights merges a pull request once everything below holds. The merge is made from a human account (ADES principle 6); its owner may automate that click, and answers for it. The author may merge it themselves, or name on the pull request the person they ask to merge it; either way, the merge waits until everything below holds.
 
 **Before the merge, all of these hold at the pull request's current head:**
 1. **Two independent approvals from roles:** QA and the architect, neither of them the author (ADES principle 8). The QA review reads the whole diff, not only the last change. Any push dismisses the approvals: they are given again at the new head.
